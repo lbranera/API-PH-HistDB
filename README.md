@@ -41,7 +41,7 @@ POST /search
 
 **Request Body:**
 | Parameter | Type | Required | Description |
-|---|---|---|---|---|
+|---|---|---|---|
 | `variable_id` | integer | No | Unique identifier of the record. |
 | `geography_level` | integer | No | 0 - country, 1 - island group, 2 - province |
 | `start_year` | integer | No | Starting year |
