@@ -23,7 +23,12 @@ def home():
 @app.get("/datasets")
 def get_datasets():
     df = read_csv("dataset.csv")
-    return get_json(df)
+    result = get_json(df)
+
+    return {
+        "size": len(result),
+        "data": result
+    }
 
 @app.get("/datasets/{dataset_id}")
 def get_dataset(dataset_id: int):
@@ -74,4 +79,8 @@ def get_dataset(dataset_id: int):
 @app.get("/sources")
 def get_sources():
     df = read_csv("sources.csv")
-    return get_json(df)
+    result = get_json(df)
+    return {
+        "size": len(result),
+        "data": result
+    }
