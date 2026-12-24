@@ -1,8 +1,9 @@
 # API.PH-HistDB
 
-An open-access REST API for the **Philippine Historical Database (PH-HistDB)**. This aims to provide accessible and organized historical quantitative data to support historians, researchers, and students for research and academic use. 
+This is an open-access REST API for the **Philippine Historical Database (PH-HistDB)**. It aims to provide accessible and organized historical quantitative data to support historians, researchers, and students in their research.
 
-This was developed by **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](mailto:lbranera@up.edu.ph)).
+Developed by Asst. Prof. **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](mailto:lbranera@up.edu.ph)).
+
 ☕ [Buy me a coffee](https://buymeacoffee.com/lbranera)
 
 ## Base URL
@@ -11,34 +12,44 @@ This was developed by **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](mail
 https://api-ph-histdb-six.vercel.app
 ```
 
+## Documentation
+
+```text
+https://api-ph-histdb-six.vercel.app/docs
+```
+
 ## API Endpoints
 
-### 1. Datasets
+### 1. Variables
 
-Retrieve the list of all available datasets.
+Retrieve the list of all available variables.
 
 **Endpoint:**
 ```http
-GET /datasets
+GET /variables
 ```
 
 **Full URL:**  
-https://api-ph-histdb-six.vercel.app/datasets
+https://api-ph-histdb-six.vercel.app/variables
 
-### 2. Retrieve a Specific Dataset
-
-Retrieve an individual dataset using its unique `dataset_id`.
+### 2. Search all data based on search query
 
 **Endpoint:**
 ```http
-GET /datasets/{dataset_id}
+POST /search
 ```
 
-Replace `{dataset_id}` with the ID of the dataset you want to retrieve.
+**Request Body:**
+| Parameter | Type | Required | Description |
+|---|---|---|---|---|
+| `variable_id` | integer | No | Unique identifier of the record. |
+| `geography_level` | integer | No | 0 - country, 1 - island group, 2 - province |
+| `start_year` | integer | No | Starting year |
+| `end_year` | integer | No | Ending year |
 
 **Full URL:**
 ```text
-https://api-ph-histdb-six.vercel.app/datasets/{dataset_id}
+https://api-ph-histdb-six.vercel.app/search
 ```
 
 ### 3. Sources
@@ -71,6 +82,17 @@ datasets = response.json()
 # Retrieve all sources
 response = requests.get(f"{BASE_URL}/sources")
 sources = response.json()
+
+# Search data
+payload = {
+    'variable_id': 0,
+    'geography_level': 0,
+    'start_year': 1903,
+    'end_year': 1918,
+}
+
+response = requests.post(url, json=payload)
+results = response.json()
 ```
 
 ## Technology
