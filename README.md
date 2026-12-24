@@ -7,18 +7,16 @@ Developed by Asst. Prof. **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](m
 ☕ [Buy me a coffee](https://buymeacoffee.com/lbranera)
 
 ## Base URL
-
 🔗 https://api-ph-histdb-six.vercel.app
 
 
 ## Documentation
-
 🔗 https://api-ph-histdb-six.vercel.app/docs
 
 
 ## API Endpoints
 
-### 1. Variables
+### 1. View all variables
 
 Retrieve the list of all available variables.
 
@@ -48,7 +46,7 @@ POST /search
 **Full URL:**
 https://api-ph-histdb-six.vercel.app/search
 
-### 3. Sources
+### 3. View all sources
 
 Retrieve the list of all available sources in the database.
 
