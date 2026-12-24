@@ -8,15 +8,13 @@ Developed by Asst. Prof. **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](m
 
 ## Base URL
 
-```text
-https://api-ph-histdb-six.vercel.app
-```
+🔗 https://api-ph-histdb-six.vercel.app
+
 
 ## Documentation
 
-```text
-https://api-ph-histdb-six.vercel.app/docs
-```
+🔗 https://api-ph-histdb-six.vercel.app/docs
+
 
 ## API Endpoints
 
@@ -30,7 +28,7 @@ GET /variables
 ```
 
 **Full URL:**  
-https://api-ph-histdb-six.vercel.app/variables
+🔗 https://api-ph-histdb-six.vercel.app/variables
 
 ### 2. Search all data based on search query
 
@@ -48,9 +46,7 @@ POST /search
 | `end_year` | integer | No | Filter data up to this year |
 
 **Full URL:**
-```text
 https://api-ph-histdb-six.vercel.app/search
-```
 
 ### 3. Sources
 
@@ -62,7 +58,7 @@ GET /sources
 ```
 
 **Full URL:**  
-https://api-ph-histdb-six.vercel.app/sources
+🔗 https://api-ph-histdb-six.vercel.app/sources
 
 ## Usage
 
