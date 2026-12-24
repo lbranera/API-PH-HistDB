@@ -1,8 +1,9 @@
-# API-PH-HistDB
+# API.PH-HistDB
 
-A REST API for the **Philippine Historical Database (PH-HistDB)**.
+An open-access REST API for the **Philippine Historical Database (PH-HistDB)**. This aims to provide accessible and organized historical quantitative data to support historians, researchers, and students for research and academic use. 
 
-The Philippine Historical Database aims to provide accessible and organized historical quantitative data to support historians, researchers, and students in their research and academic endeavors. This was developed by **Lorenz Timothy Barco Ranera**.
+This was developed by **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](mailto:lbranera@up.edu.ph)).
+☕ [Buy me a coffee](https://buymeacoffee.com/lbranera)
 
 ## Base URL
 
@@ -31,11 +32,6 @@ Retrieve an individual dataset using its unique `dataset_id`.
 **Endpoint:**
 ```http
 GET /datasets/{dataset_id}
-```
-
-**Example:**
-```http
-GET /datasets/example-dataset-id
 ```
 
 Replace `{dataset_id}` with the ID of the dataset you want to retrieve.
@@ -82,9 +78,3 @@ sources = response.json()
 - Python
 - FastAPI
 - Vercel
-
-## Repository
-
-For the API's source code and development updates, visit the GitHub repository:
-
-[API-PH-HistDB](https://github.com/lbranera/API-PH-HistDB)
