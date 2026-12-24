@@ -12,6 +12,8 @@ def get_json(df):
     result = df.to_dict(orient='records')
     return result
 
+''' API Endpoints '''
+
 @app.get("/")
 def home():
     return {
@@ -20,9 +22,9 @@ def home():
         "author": "Lorenz Timothy Barco Ranera",
     }
 
-@app.get("/datasets")
+@app.get("/datasets", tags=["Datasets"])
 def get_datasets():
-    df = read_csv("dataset.csv")
+    df = read_csv("./db/datasets.csv")
     result = get_json(df)
 
     return {
@@ -30,28 +32,28 @@ def get_datasets():
         "data": result
     }
 
-@app.get("/datasets/{dataset_id}")
+@app.get("/datasets/{dataset_id}", tags=["Datasets"])
 def get_dataset(dataset_id: int):
-    df = read_csv("dataset.csv")
+    df = read_csv("./db/datasets.csv")
     dataset = df[df["id"] == dataset_id].iloc[0]
 
-    df = read_csv("observation.csv")
+    df = read_csv("./db/observation.csv")
     observations_df = df[df["dataset_id"] == dataset_id]
 
-    geography_df = read_csv("geography.csv")
+    geography_df = read_csv("./db/geography.csv")
     geography_dict = geography_df.set_index("id").to_dict("index")
     observations_df["geography"] = observations_df["geography_id"].map(
         lambda x: {"id": x, **geography_dict.get(x, {})}
     )
 
-    citations_df = read_csv("citations.csv")
+    citations_df = read_csv("./db/citations.csv")
     citations_dict = citations_df.set_index("id").to_dict("index")
     
-    sources_df = read_csv("sources.csv")
+    sources_df = read_csv("./db/sources.csv")
     sources_dict = sources_df.set_index("id").to_dict("index")
 
     for citation_id, citation in citations_dict.items():
-        source_id = citation.get("source_id")
+        source_id = citation.pop("source_id", None)
 
         citation["source"] = (
             {"id": source_id, **sources_dict.get(source_id, {})}
@@ -76,9 +78,9 @@ def get_dataset(dataset_id: int):
         "data": result,
     }
 
-@app.get("/sources")
+@app.get("/sources", tags=["Sources"])
 def get_sources():
-    df = read_csv("sources.csv")
+    df = read_csv("./db/sources.csv")
     result = get_json(df)
     return {
         "size": len(result),
