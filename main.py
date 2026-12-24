@@ -66,6 +66,7 @@ def get_dataset(dataset_id: int):
     )
 
     observations_df = observations_df.drop(columns=["dataset_id", "geography_id", "citation_id"])
+    observations_df = observations_df.sort_values(by=["year"])
     result = get_json(observations_df)
 
     return {
