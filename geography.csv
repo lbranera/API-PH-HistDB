@@ -1,0 +1,67 @@
+id,name,type,parent_id
+1,Philippines,country,
+2,Luzon,island_group,
+3,Visayas,island_group,
+4,Mindanao,island_group,
+5,Abra,province
+6,Agusan,province
+7,Albay,province
+8,Ambos Camarines,province
+9,Antique,province
+10,Apayao,province
+11,Basilan,province
+12,Bataan,province
+13,Batanes,province
+14,Batangas,province
+15,Benguet,province
+16,Bohol,province
+17,Bontoc,province
+18,Bukidnon,province
+19,Bulacan,province
+20,Cagayan,province
+21,Capiz,province
+22,Catanduanes,province
+23,Cavite,province
+24,Cebu,province
+25,Cotabato,province
+26,Dapitan,province
+27,Davao,province
+28,Ifugao,province
+29,Ilocos Norte,province
+30,Ilocos Sur,province
+31,Iloilo,province
+32,Isabela,province
+33,Jolo,province
+34,Kalinga,province
+35,La Union,province
+36,Laguna,province
+37,Lanao,province
+38,Lepanto-Amburayan,province
+39,Lepanto-Bontoc,province
+40,Leyte,province
+41,Manila City,province
+42,Marinduque,province
+43,Masbate,province
+44,Mindoro,province
+45,Misamis,province
+46,Negros Occidental,province
+47,Negros Oriental,province
+48,Nueva Ecija,province
+49,Nueva Vizcaya,province
+50,Palawan,province
+51,Pampanga,province
+52,Pangasinan,province
+53,Paragua,province
+54,Paragua Sur,province
+55,Rizal,province
+56,Romblon,province
+57,Samar,province
+58,Siassi,province
+59,Siquijor,province
+60,Sorsogon,province
+61,Sulu,province
+62,Surigao,province
+63,Tarlac,province
+64,Tayabas,province
+65,Zambales,province
+66,Zamboanga,province

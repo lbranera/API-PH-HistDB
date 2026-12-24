@@ -1,0 +1,7 @@
+id,title,slug,theme_id,description
+1,Population,ph-pop,1,
+2,Male Population,ph-male-pop,1
+3,Female Population,ph-fem-pop,1
+4,Single Population,ph-single,1
+5,Married Population,ph-married,1
+6,Population by Province,ph-pop-province,1
