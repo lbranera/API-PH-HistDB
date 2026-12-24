@@ -2,9 +2,7 @@
 
 A REST API for the **Philippine Historical Database (PH-HistDB)**.
 
-The Philippine Historical Database aims to provide accessible and organized historical quantitative data to support historians, researchers, and students in their research and academic endeavors.
-
-This website was developed by **Lorenz Timothy Barco Ranera**.
+The Philippine Historical Database aims to provide accessible and organized historical quantitative data to support historians, researchers, and students in their research and academic endeavors. This was developed by **Lorenz Timothy Barco Ranera**.
 
 ## Base URL
 
@@ -90,9 +88,3 @@ sources = response.json()
 For the API's source code and development updates, visit the GitHub repository:
 
 [API-PH-HistDB](https://github.com/lbranera/API-PH-HistDB)
-
----
-
-*Philippine Historical Database (PH-HistDB)*
-
-Developed by **Lorenz Timothy Barco Ranera**.
