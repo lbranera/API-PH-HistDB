@@ -44,7 +44,7 @@ POST /search
 | `end_year` | integer | No | Filter data up to this year |
 
 **Full URL:**
-https://api-ph-histdb-six.vercel.app/search
+🔗 https://api-ph-histdb-six.vercel.app/search
 
 ### 3. View all sources
 
