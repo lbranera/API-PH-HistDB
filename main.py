@@ -38,7 +38,7 @@ def get_variable(variable_id: int):
     df = read_csv("./db/variables.csv")
     variable = df[df["id"] == variable_id].iloc[0]
 
-    df = read_csv("./db/observation.csv")
+    df = read_csv("./db/observations.csv")
     observations_df = df[df["variable_id"] == variable_id]
 
     geography_df = read_csv("./db/geography.csv")
@@ -91,7 +91,7 @@ def get_sources():
 
 @app.post("/search", tags=["Search"])
 def search_data(search_query: SearchQuery):
-    filtered_df = read_csv("./db/observation.csv")
+    filtered_df = read_csv("./db/observations.csv")
 
     # filter by variable id
     if search_query.variable_id is not None:
