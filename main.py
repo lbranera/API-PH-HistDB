@@ -23,6 +23,16 @@ def home():
         "author": "Lorenz Timothy Barco Ranera",
     }
 
+@app.get("/themes", tags=["Themes"])
+def get_themes():
+    df = read_csv("./db/themes.csv")
+    result = get_json(df)
+
+    return {
+        'size': len(result),
+        'data': result
+    }
+
 @app.get("/variables", tags=["Variables"])
 def get_variables():
     df = read_csv("./db/variables.csv")
@@ -97,22 +107,6 @@ def search_data(search_query: SearchQuery):
     if search_query.variable_id is not None:
         filtered_df = filtered_df[filtered_df["variable_id"] == search_query.variable_id]
 
-    # filter by geography level
-    if search_query.geography_level is not None:
-        geography_df = read_csv("./db/geography.csv")
-        geography_levels = geography_df.set_index("id")["level"].to_dict()
-        matching_indexes = []
-
-        for index, observation in filtered_df.iterrows():
-            geography_id = observation["geography_id"]
-            if (
-                geography_id in geography_levels
-                and geography_levels[geography_id] == search_query.geography_level
-            ):
-                matching_indexes.append(index)
-
-        filtered_df = filtered_df.loc[matching_indexes]
-
     # filter by start year
     if search_query.start_year is not None:
         filtered_df = filtered_df[filtered_df["year"] >= search_query.start_year]
@@ -136,6 +130,14 @@ def search_data(search_query: SearchQuery):
         lambda x: {"id": x, **geography_dict.get(x, {})}
     )
 
+    # filter by geography level
+    if search_query.geography_level is not None:
+        filtered_df = filtered_df[
+            filtered_df["geography"].apply(
+                lambda geography: geography.get("level") == search_query.geography_level
+            )
+        ]
+    
     # add citations and sources dict in filtered df
     citations_df = read_csv("./db/citations.csv")
     citations_dict = citations_df.set_index("id").to_dict("index")    
@@ -161,10 +163,10 @@ def search_data(search_query: SearchQuery):
     result = get_json(filtered_df)
 
     return {
-        'metadata': {
-            'search_query': search_query,
-            'size': len(result),
+        "metadata": {
+            "search_query": search_query,
+            "size": len(result),
         },
-        'data': result
+        "data": result
     }
 
