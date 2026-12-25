@@ -1,5 +1,5 @@
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from schemas import SearchQuery
 
 app = FastAPI()
@@ -43,52 +43,27 @@ def get_variables():
         "data": result
     }
 
+@app.get("/variables/theme/{theme_id}", tags=["Variables"])
+def get_variables_by_theme(theme_id: int):
+    df = read_csv("./db/variables.csv")
+    filtered_df = df[df["theme_id"] == theme_id]
+    result = get_json(filtered_df)
+
+    return {
+        "size": len(result),
+        "data": result,
+    }
+
 @app.get("/variables/{variable_id}", tags=["Variables"])
 def get_variable(variable_id: int):
     df = read_csv("./db/variables.csv")
-    variable = df[df["id"] == variable_id].iloc[0]
+    filtered_df = df[df["id"] == variable_id]
 
-    df = read_csv("./db/observations.csv")
-    observations_df = df[df["variable_id"] == variable_id]
+    if filtered_df.empty:
+        raise HTTPException(status_code=404, detail="Variable not found")
 
-    geography_df = read_csv("./db/geography.csv")
-    geography_dict = geography_df.set_index("id").to_dict("index")
-    observations_df["geography"] = observations_df["geography_id"].map(
-        lambda x: {"id": x, **geography_dict.get(x, {})}
-    )
-
-    citations_df = read_csv("./db/citations.csv")
-    citations_dict = citations_df.set_index("id").to_dict("index")
-    
-    sources_df = read_csv("./db/sources.csv")
-    sources_dict = sources_df.set_index("id").to_dict("index")
-
-    for citation_id, citation in citations_dict.items():
-        source_id = citation.pop("source_id", None)
-
-        citation["source"] = (
-            {"id": source_id, **sources_dict.get(source_id, {})}
-            if source_id is not None
-            else None
-        )
-
-    observations_df["citation"] = observations_df["citation_id"].map(
-        lambda x: {"id": x, **citations_dict.get(x, {})}
-    )
-
-    observations_df = observations_df.drop(columns=["variable_id", "geography_id", "citation_id"])
-    observations_df = observations_df.sort_values(by=["year"])
-    result = get_json(observations_df)
-
-    return {
-        "metadata": {
-            "variable_id": variable_id,
-            "variable_name": variable["name"],
-            "size": len(result),
-            "years": sorted(observations_df["year"].unique().tolist()),
-        },
-        "data": result,
-    }
+    result = get_json(filtered_df)
+    return result[0]
 
 @app.get("/sources", tags=["Sources"])
 def get_sources():
