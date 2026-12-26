@@ -16,7 +16,19 @@ Developed by Asst. Prof. **Lorenz Timothy Barco Ranera** ([lbranera@up.edu.ph](m
 
 ## API Endpoints
 
-### 1. View all variables
+### 1. View all themes
+
+Retrieve the list of all available themes.
+
+**Endpoint:**
+```http
+GET /themes
+```
+
+**Full URL:**  
+🔗 https://api-ph-histdb-six.vercel.app/themes
+
+### 2. View all variables
 
 Retrieve the list of all available variables.
 
@@ -28,7 +40,19 @@ GET /variables
 **Full URL:**  
 🔗 https://api-ph-histdb-six.vercel.app/variables
 
-### 2. Search all data based on search query
+### 3. View all variables by theme
+
+Retrieve the list of all variables by theme.
+
+**Endpoint:**
+```http
+GET /variables/theme/{theme_id}
+```
+
+**Full URL:**  
+🔗 https://api-ph-histdb-six.vercel.app/variables/theme/{theme_id}
+
+### 4. Search all data based on search query
 
 **Endpoint:**
 ```http
@@ -38,7 +62,8 @@ POST /search
 **Request Body:**
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `variable_id` | integer | No | Access `/variables` to retrieve the id |
+| `theme_id` | integer | No | Filter data by theme; access `/themes` to retrieve the id |
+| `variable_id` | integer | No | Filter data by variable; access `/variables` to retrieve the id |
 | `geography_level` | integer | No | 0 - country, 1 - island group, 2 - province |
 | `start_year` | integer | No | Filter data starting from this year |
 | `end_year` | integer | No | Filter data up to this year |
@@ -79,8 +104,9 @@ sources = response.json()
 
 # Search data
 payload = {
-    'variable_id': 0,
-    'geography_level': 0,
+    'theme_id': 1, # population and demography
+    'variable_id': 1, # populaton
+    'geography_level': 0, # country level
     'start_year': 1903,
     'end_year': 1918,
 }
