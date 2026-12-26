@@ -1,0 +1,51 @@
+name,geography_id,year,value,unit,citation_id,notes
+Abra,5,1903,1171,sq_mi,21,
+Albay,7,1903,1783,sq_mi,21,
+Ambos Camarines,8,1903,3279,sq_mi,21,
+Antique,9,1903,1134,sq_mi,21,
+Basilan,11,1903,520,sq_mi,21,military district
+Bataan,12,1903,537,sq_mi,21,
+Batangas,14,1903,1201,sq_mi,21,
+Benguet,15,1903,822,sq_mi,21,
+Bohol,16,1903,1511,sq_mi,21,
+Bulacan,19,1903,1173,sq_mi,21,
+Cagayan,20,1903,5052,sq_mi,21,
+Capiz,21,1903,1749,sq_mi,21,
+Cavite,23,1903,619,sq_mi,21,
+Cebu,24,1903,1939,sq_mi,21,
+Cotabato,25,1903,11786,sq_mi,21,military district
+Dapitan,26,1903,2015,sq_mi,21,military district
+Davao,27,1903,9707,sq_mi,21,military district
+Ilocos Norte,29,1903,1330,sq_mi,21,
+Ilocos Sur,30,1903,471,sq_mi,21,
+Iloilo,31,1903,2027,sq_mi,21,
+Isabela,32,1903,5018,sq_mi,21,
+Jolo,33,1903,550,sq_mi,21,military district
+La Union,35,1903,629,sq_mi,21,
+Laguna,36,1903,634,sq_mi,21,
+Lepanto-Bontoc,39,1903,2005,sq_mi,21,
+Leyte,40,1903,3008,sq_mi,21,
+Manila City,41,1903,20,sq_mi,21,
+Marinduque,42,1903,361,sq_mi,21,subprovince of Tayabas
+Masbate,43,1903,1569,sq_mi,21,
+Mindoro,44,1903,4024,sq_mi,21,
+Misamis,45,1903,3777,sq_mi,21,
+Negros Occidental,46,1903,3130,sq_mi,21,
+Negros Oriental,47,1903,1864,sq_mi,21,
+Nueva Ecija,48,1903,2169,sq_mi,21,
+Nueva Vizcaya,49,1903,1950,sq_mi,21,
+Pampanga,51,1903,868,sq_mi,21,
+Pangasinan,52,1903,1193,sq_mi,21,
+Paragua,53,1903,2389,sq_mi,21,
+Paragua Sur,54,1903,2849,sq_mi,21,military district
+Rizal,55,1903,733,sq_mi,21,
+Romblon,56,1903,578,sq_mi,21,
+Samar,57,1903,5276,sq_mi,21,
+Siassi,58,1903,89,sq_mi,21,military district
+Sorsogon,60,1903,755,sq_mi,21,
+Surigao,62,1903,6988,sq_mi,21,
+Tarlac,63,1903,1205,sq_mi,21,
+Tawi-Tawi,67,1903,400,sq_mi,21,military district
+Tayabas,64,1903,5993,sq_mi,21,
+Zambales,65,1903,2125,sq_mi,21,
+Zamboanga,66,1903,3056,sq_mi,21,military district
