@@ -11,3 +11,4 @@ id,name,slug,theme_id
 10,Mean Temperature,geo-temp,3
 11,Mean Maximum Temperature,geo-max-temp,3
 12,Mean Minimum Temperature,geo-min-temp,3
+13,Total Rainfall Volume,geo-rainfall,3
