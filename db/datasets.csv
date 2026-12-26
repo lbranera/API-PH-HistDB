@@ -1,9 +1,0 @@
-id,name,dataset_slug,theme_id,timestamp,description
-1,Population,ph-pop,1,2026-12-24,
-2,Male Population,ph-pop-male,1,2026-12-24,
-3,Female Population,ph-pop-fem,1,2026-12-24,
-4,Single Population,ph-pop-single,1,2026-12-24,
-5,Married Population,ph-pop-married,1,2026-12-24,
-6,Population by Province,ph-pop-province,1,2026-12-24,
-7,Births,ph-births,1,2026-12-24
-8,Deaths,ph-deaths,1,2026-12-24
