@@ -7,3 +7,4 @@ id,name,slug,theme_id
 6,Births,pop-births,1
 7,Deaths,pop-deaths,1
 8,Land Area,geo-land,3
+9,Timber Quantity,econ-timber,4
