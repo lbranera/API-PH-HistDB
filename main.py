@@ -77,6 +77,14 @@ def get_sources():
 @app.post("/search", tags=["Search"])
 def search_data(search_query: SearchQuery):
     filtered_df = read_csv("./db/observations.csv")
+    variables_df = read_csv("./db/variables.csv")
+
+    # filter by theme id through the variables table
+    if search_query.theme_id is not None:
+        matching_variable_ids = variables_df.loc[
+            variables_df["theme_id"] == search_query.theme_id, "id"
+        ]
+        filtered_df = filtered_df[filtered_df["variable_id"].isin(matching_variable_ids)]
 
     # filter by variable id
     if search_query.variable_id is not None:
@@ -107,7 +115,6 @@ def search_data(search_query: SearchQuery):
         filtered_df = filtered_df[filtered_df["year"] <= search_query.end_year]
 
     # add variable and geography dict in filtered df
-    variables_df = read_csv("./db/variables.csv")
     geography_df = read_csv("./db/geography.csv")
 
     variables_dict = variables_df.set_index("id").to_dict("index")
