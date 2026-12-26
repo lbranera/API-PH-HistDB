@@ -13,3 +13,4 @@ id,name,slug,theme_id
 12,Mean Minimum Temperature,geo-min-temp,3
 13,Rain Volume,geo-rain-vol,3
 14,Raining Days,geo-rain-days,3
+15,Mean Humidity,geo-humid,3
