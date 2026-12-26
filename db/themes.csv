@@ -1,7 +1,7 @@
-id,name
-1,Population and Demography
-2,Health and Disease
-3,Climate
-4,Economy
-5,Agriculture
-6,Society
+id,name,slug
+1,Population and Demography,pop
+2,Health and Disease,health
+3,Geography and Climate,geo
+4,Economy,econ
+5,Agriculture,agri
+6,Society,society
