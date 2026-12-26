@@ -1,8 +1,9 @@
 id,name,slug,theme_id
 1,Population,pop,1
-2,Male,male,1
-3,Female,female,1
-4,Single,single,1
-5,Married,married,1
-6,Births,births,1
-7,Deaths,deaths,1
+2,Male,pop-male,1
+3,Female,pop-female,1
+4,Single,pop-single,1
+5,Married,pop-married,1
+6,Births,pop-births,1
+7,Deaths,pop-deaths,1
+8,Land Area,geo-land,3
